@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DA3 · 저장된 공간 스캔</title>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+<style>
+:root{font-family:system-ui,'Malgun Gothic',sans-serif;color:#1c2d36;background:#f5f4ef}*{box-sizing:border-box}body{margin:0}header{padding:18px 24px;border-bottom:1px solid #d1d8d5;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}h1{font-size:23px;margin:3px 0}p{margin:5px 0;font-size:14px;line-height:1.5}.muted{color:#52646e}main{display:grid;grid-template-columns:1fr 270px;height:calc(100dvh - 105px);min-height:500px}#viewport{position:relative;min-width:0;min-height:430px}canvas{display:block;width:100%;height:100%}aside{padding:20px;background:white;border-left:1px solid #d1d8d5;overflow-y:auto}label{display:block;margin:18px 0 7px;font-size:14px}select,button{font:inherit;border:1px solid #a6b5b8;border-radius:6px;background:white;color:#243c45;padding:10px;min-height:42px}select{width:100%}button{cursor:pointer}button:hover{background:#e9f0ee}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #176d79;outline-offset:3px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}input[type=range]{width:100%}input[type=checkbox]{width:17px;height:17px;vertical-align:middle}#status{position:absolute;bottom:16px;left:16px;right:16px;padding:11px 14px;background:#fffE;border:1px solid #ced7d2;border-radius:6px;font-size:14px}a{color:#126876}#frames{width:100%;margin-top:10px;border-radius:4px}details{margin-top:20px;font-size:14px}summary{cursor:pointer;padding:8px 0}hr{border:0;border-top:1px solid #d9e0dd;margin:20px 0}#facts{font-variant-numeric:tabular-nums}@media(max-width:760px){header{padding:12px 16px}h1{font-size:20px}main{display:flex;flex-direction:column;height:auto}#viewport{height:65dvh}aside{border-left:0;border-top:1px solid #d1d8d5;overflow:visible}.buttons button{flex:1}}
+#version-details{margin:12px 0 16px;padding:12px;border:1px solid #d1d8d5;border-radius:8px;background:#f5f7f6;overflow-wrap:anywhere}
+#version-title{font-size:15px;line-height:1.4;margin:0 0 4px}
+#version-meta,#comparison-base{font-size:13px}#version-id{font-size:12px}#version-result{margin-top:8px}
+#compare-version{width:100%;margin-top:8px;text-align:left;min-height:44px}#compare-version:disabled{color:#52646e}
+#color-mode{min-height:44px}#object-legend{list-style:none;padding:0;margin:10px 0;color:#243c45;font-size:13px}
+#object-legend li{display:flex;align-items:center;gap:8px;min-height:22px}
+#object-legend span{display:inline-block;width:12px;height:12px;border:1px solid #587178;border-radius:3px}
+@media(min-width:761px){main{grid-template-columns:1fr 290px}}
+</style></head><body>
+<header><div><p class="muted">ROOM CAPTURE / DA3-SMALL</p><h1>저장된 공간 스캔</h1></div><p>책상 · 책장 · 바닥 · 벽 주변<br><span class="muted">54초 촬영 · 저장 59장 중 대표 16장</span></p></header>
+<main><section id="viewport" aria-label="DA3 색상 점군 3D 보기"><p id="status" role="status">공식 점군을 불러오는 중…</p></section>
+<aside><label for="method">추정 방식</label><select id="method"><option value="hybrid">ARCore 자세 + DA3</option><option value="da3">DA3 단독</option></select>
+<section id="version-details" aria-label="선택한 버전의 변경 기록" hidden>
+  <div aria-live="polite" aria-atomic="true">
+    <h2 id="version-title"></h2>
+    <p id="version-meta" class="muted"></p>
+    <p id="version-changes"></p>
+    <p id="version-result" hidden></p>
+    <p id="comparison-base" hidden>비교 기준 <a id="comparison-link"></a></p>
+    <p id="review-base" hidden><a id="review-link"></a></p>
+  </div>
+  <button id="compare-version" type="button" hidden></button>
+</section>
+<div class="buttons"><button id="fit">전체 보기</button><button id="top">위에서</button><button id="front">앞에서</button><button id="capture-view" hidden>촬영 시점</button></div>
+<label for="point-size">점 크기</label><input id="point-size" type="range" min="0.5" max="4" value="1.5" step="0.25">
+<label><input id="cameras" type="checkbox" checked> 촬영 카메라 표시</label>
+<label for="color-mode">색상 표시</label>
+<select id="color-mode">
+  <option value="photo">사진 색상</option>
+  <option value="mono">밝은 단색 · 깊이 음영</option>
+  <option value="objects" disabled>물체별 색상 · 깊이 음영</option>
+</select>
+<ul id="object-legend" aria-label="물체별 색상 범례" hidden></ul>
+<label id="inferred-wall-control" hidden><input id="inferred-walls" type="checkbox"> <span id="inferred-wall-label">추정으로 메운 위치 표시</span></label>
+<p id="facts" class="muted"></p><hr>
+<p id="geometry-note">사진 색상이 입혀진 점군입니다.</p>
+<p class="muted">가려진 면과 촬영 밖 공간은 비어 있습니다. 방 전체의 완성된 게임 지형은 아닙니다.</p>
+<p><a id="glb" href="/data/hybrid/scene.glb" download>공식 GLB 저장</a> · <a id="ply" href="/data/hybrid/points.ply" download>점군 PLY 저장</a></p>
+<details><summary>사용한 촬영 장면 16장</summary><a href="/data/selected-frames.jpg" target="_blank" rel="noopener"><img id="frames" src="/data/selected-frames.jpg" alt="촬영 구간 전체에서 선택한 사진 16장"></a></details>
+<hr><p class="muted">드래그: 회전 · 휠: 확대<br>오른쪽 드래그: 이동</p><p class="muted">DA3 단독은 상대 축척입니다. 두 결과의 크기·절대 방향을 동일하게 정합한 비교 화면은 아닙니다.</p>
+</aside></main><script type="module" src="da3-room.js?v=20261205-object-colors"></script></body></html>

@@ -1,0 +1,483 @@
+{
+  "large-23": {
+    "series": "우리 방", "revision": 5, "displayName": "Large 1.1 · 사진 23장",
+    "date": "2026-11-29",
+    "baseline": "large",
+    "changes": "Large 1.1에 바닥과 책상 옆이 보이는 사진 7장을 추가하고 카메라 자세를 다시 계산했습니다.",
+    "result": "보류 화면에 점이 더 많이 찍혔지만 투영 오차 중앙값은 3.76px에서 6.83px로 늘었습니다."
+  },
+  "large": {
+    "series": "우리 방", "revision": 4, "displayName": "Large 1.1 · 사진 16장",
+    "date": "2026-11-29",
+    "baseline": "small",
+    "changes": "같은 사진 16장과 카메라 자세를 사용하고 DA3 모델을 Small에서 Large 1.1로 바꿨습니다.",
+    "result": "책상 아래와 옆판이 더 잘 이어졌고 선반 일부는 여전히 비어 있습니다."
+  },
+  "floor": {
+    "series": "우리 방", "revision": 3, "displayName": "Small · 바닥 시점 추가",
+    "date": "2026-11-29",
+    "baseline": "small",
+    "changes": "Small에 바닥과 책상 옆이 보이는 사진 7장을 추가하고 자세를 다시 계산했습니다."
+  },
+  "small": {
+    "series": "우리 방", "revision": 2, "displayName": "Small · 사진 정합",
+    "date": "2026-11-29",
+    "baseline": "baseline",
+    "changes": "DA3 Small의 입력 사진 16장을 COLMAP으로 정합해 카메라 자세를 계산했습니다."
+  },
+  "baseline": {
+    "series": "우리 방", "revision": 1, "displayName": "Small · ARCore 자세",
+    "date": "2026-11-29",
+    "changes": "DA3 Small에 기존 ARCore 카메라 자세를 사용한 우리 스캔 비교 기준입니다."
+  },
+  "heads": {
+    "series": "책상", "revision": 1, "displayName": "공식 점군",
+    "date": "2026-11-29",
+    "changes": "DA3 공식 책상 예시의 색상 점군과 카메라 경로를 불러왔습니다."
+  },
+  "heads-surface": {
+    "series": "책상", "revision": 2, "displayName": "삼각형 표면",
+    "date": "2026-11-29",
+    "baseline": "heads",
+    "changes": "공식 책상 점군에서 가까운 점을 연결해 삼각형 표면을 만들었습니다."
+  },
+  "official-room": {
+    "series": "실내", "revision": 1, "displayName": "공식 점군",
+    "date": "2026-11-29",
+    "changes": "DA3 공식 실내 예시의 색상 점군과 카메라 경로를 불러왔습니다."
+  },
+  "official-room-surface": {
+    "series": "실내", "revision": 2, "displayName": "삼각형 표면",
+    "date": "2026-11-29",
+    "baseline": "official-room",
+    "changes": "공식 실내 점군에서 가까운 점을 연결해 삼각형 표면을 만들었습니다."
+  },
+  "official-room-planar": {
+    "series": "실내", "revision": 3, "displayName": "표면 요철 보정",
+    "date": "2026-11-29",
+    "baseline": "official-room-surface",
+    "changes": "넓고 연결된 삼각형 표면에서 주변 높이로 작은 요철을 줄였습니다.",
+    "result": "벽은 매끄러워졌고 문에는 요철이 남았습니다."
+  },
+  "heads-voxels": {
+    "series": "책상", "revision": 3, "displayName": "기본 복셀",
+    "date": "2026-11-30",
+    "baseline": "heads",
+    "changes": "책상 원본 점이 있는 격자 칸을 복셀로 표시했습니다. 격자 방향은 원본 축을 사용했습니다."
+  },
+  "heads-voxels-aligned": {
+    "series": "책상", "revision": 4, "displayName": "복셀 축 정렬",
+    "date": "2026-11-30",
+    "baseline": "heads-voxels",
+    "changes": "복셀 격자 방향을 책상판과 앞 모서리에 맞췄습니다."
+  },
+  "official-room-voxels": {
+    "series": "실내", "revision": 4, "displayName": "기본 복셀",
+    "date": "2026-11-30",
+    "baseline": "official-room",
+    "changes": "공식 실내 원본 점이 있는 격자 칸을 복셀로 표시했습니다."
+  },
+  "official-room-voxels-aligned": {
+    "series": "실내", "revision": 6, "displayName": "벽·바닥 격자 정렬",
+    "date": "2026-12-04",
+    "baseline": "official-room-voxels",
+    "sameView": true,
+    "changes": "공식 실내 점군의 바닥과 가로·세로 벽에 맞춰 격자를 돌리고 같은 크기로 다시 복셀화했습니다.",
+    "result": "대표 벽 두 면과 복셀 면의 방향 차이가 약 22°에서 1° 미만으로 줄었습니다. 가려진 곳과 원본 점군의 깊이 오차는 남아 있습니다."
+  },
+  "heads-voxels-planar": {
+    "series": "책상", "revision": 5, "displayName": "고립 돌출 제거",
+    "date": "2026-12-04",
+    "baseline": "heads-voxels-aligned",
+    "sameView": true,
+    "changes": "같은 격자를 사용해 넓은 평면 안쪽의 약하고 고립된 돌출 칸을 제거했습니다.",
+    "result": "측정한 세 시점에서 화면 차이는 최대 0.25%였습니다. 넓게 이어진 요철은 남았습니다."
+  },
+  "heads-voxels-supported-tops": {
+    "series": "책상", "revision": 6, "displayName": "상판 높이 보정 실험",
+    "date": "2026-12-04",
+    "baseline": "heads-voxels-aligned",
+    "sameView": true,
+    "changes": "넓고 연결된 면 안쪽에서 지지가 강한 층을 자동으로 찾고, 비슷한 색상의 얕은 윗층을 제거했습니다.",
+    "result": "비교한 책상판 네 구간 중 한 곳만 고르게 됐고 세 곳은 높이 편차가 늘었습니다. 키보드 영역의 일부 높이도 바뀌어 미채택입니다."
+  },
+  "heads-voxels-dominant-surface": {
+    "series": "책상", "revision": 7, "displayName": "상판 분리 보정 실험",
+    "date": "2026-12-04",
+    "baseline": "heads-voxels-aligned",
+    "sameView": true,
+    "changes": "가장 넓고 연결된 기준면을 자동으로 찾고, 색상과 높이가 이어지는 내부 열만 그 면에 맞췄습니다.",
+    "result": "앞쪽 451열은 같은 높이로 정리됐고 키보드 측정 영역의 높이도 유지됐습니다. 나머지 세 구간은 요철이 늘어 미채택입니다."
+  },
+  "heads-voxels-connected-surface": {
+    "series": "책상", "revision": 8, "displayName": "상판 경계 단차 완화",
+    "date": "2026-12-04",
+    "baseline": "heads-voxels-dominant-surface",
+    "sameView": true,
+    "changes": "색 차이가 이어지는 영역을 보호하고, 보정한 면과 기존 표면이 만나는 곳에서 높이 변화를 줄였습니다.",
+    "result": "상판 세 구간의 두 칸 이상 단차가 72곳에서 8곳으로 줄었습니다. 앞쪽 451열과 키보드 측정 영역은 유지됐고 모니터는 별도 보정이 필요합니다."
+  },
+  "heads-voxels-oriented-patches": {
+    "series": "책상", "revision": 9, "displayName": "모니터 면 방향 보정 실험",
+    "date": "2026-12-04",
+    "baseline": "heads-voxels-connected-surface",
+    "sameView": true,
+    "changes": "원본 점군에서 기울어진 수직 평면 두 곳을 찾아, 관측 근거가 있는 안쪽 복셀을 면 방향에 맞췄습니다.",
+    "result": "비교한 두 구간에서 보정 면이 앞쪽에서 보인 비율은 약 3%와 19%였습니다. 상판은 유지했으며 모니터 전체는 미통과입니다."
+  },
+  "heads-voxels-consistent-colors": {
+    "series": "책상", "revision": 10, "displayName": "표면 색상 정리",
+    "date": "2026-12-04",
+    "baseline": "heads-voxels-oriented-patches",
+    "sameView": true,
+    "changes": "가깝고 면 방향과 색이 비슷한 복셀끼리만 색을 정리했습니다. 책상 v9와 형상은 같습니다.",
+    "result": "상판 네 구간 모두 이웃 복셀 간 색 차이가 줄었습니다. 키보드의 어두운 색과 모니터의 파란색은 거의 유지됐습니다."
+  },
+  "heads-voxels-finished-rims": {
+    "series": "책상", "revision": 11, "displayName": "상판 테두리 마감",
+    "date": "2026-12-04",
+    "baseline": "heads-voxels-consistent-colors",
+    "sameView": true,
+    "changes": "상판에서 관측이 이어진 직선 테두리의 한 칸 돌출과 작은 홈을 정리하고 v10 색상 보정을 적용했습니다.",
+    "result": "앞쪽 테두리의 계단이 129곳에서 75곳으로 줄었습니다. 모서리와 큰 공백을 유지하는 조건을 적용했습니다."
+  },
+  "heads-voxels-small-repairs": {
+    "series": "책상", "revision": 12, "displayName": "작은 구멍과 돌출 정리",
+    "date": "2026-12-04",
+    "baseline": "heads-voxels-finished-rims",
+    "sameView": true,
+    "changes": "이어진 면으로 둘러싸인 작은 구멍을 추정 보간하고, 약한 돌출과 고립된 복셀을 제거했습니다.",
+    "result": "1칸을 추정 보간하고 55칸을 제거했습니다. 책상 아래와 모니터 뒤의 넓은 공백은 남겼습니다."
+  },
+  "official-room-voxels-supported-tops": {
+    "series": "실내", "revision": 7, "displayName": "수평면 높이 보정 실험",
+    "date": "2026-12-04",
+    "baseline": "official-room-voxels-aligned",
+    "sameView": true,
+    "changes": "책상 후보와 동일한 평면 보정 기준을 공식 실내 점군에 적용했습니다.",
+    "result": "위에서 본 15,882개 열 중 24개의 높이가 바뀌었습니다. 실내 형상 품질 향상은 확인하지 못했습니다."
+  },
+  "official-room-voxels-dominant-surface": {
+    "series": "실내", "revision": 8, "displayName": "주 수평면 분리 보정 실험",
+    "date": "2026-12-04",
+    "baseline": "official-room-voxels-aligned",
+    "sameView": true,
+    "changes": "책상 v7과 동일한 보정을 공식 실내에 적용했습니다.",
+    "result": "관측 범위를 유지하며 421개 열의 높이가 바뀌었습니다. 실내 형상 전체가 개선됐는지는 확인하지 못했습니다."
+  },
+  "official-room-voxels-connected-surface": {
+    "series": "실내", "revision": 9, "displayName": "수평면 경계 단차 완화 실험",
+    "date": "2026-12-04",
+    "baseline": "official-room-voxels-dominant-surface",
+    "sameView": true,
+    "changes": "책상 v8과 같은 조건으로 연결된 경계를 보호하고 주 수평면을 보정했습니다.",
+    "result": "축 정렬 기준과 비교해 415열의 높이가 바뀌었습니다. 실내 전체 품질은 미확인입니다."
+  },
+  "official-room-voxels-consistent-colors": {
+    "series": "실내", "revision": 10, "displayName": "표면 색상 정리",
+    "date": "2026-12-04",
+    "baseline": "official-room-voxels-connected-surface",
+    "sameView": true,
+    "changes": "책상 v10과 같은 규칙으로 가까운 표면의 색을 정리했습니다. 실내 v9와 형상은 같습니다."
+  },
+  "official-room-voxels-small-repairs": {
+    "series": "실내", "revision": 11, "displayName": "작은 구멍과 돌출 정리",
+    "date": "2026-12-04",
+    "baseline": "official-room-voxels-consistent-colors",
+    "sameView": true,
+    "changes": "책상 v12와 같은 기준으로 관측면 안쪽의 작은 공백과 돌출을 정리했습니다.",
+    "result": "주 수평면에서 243칸을 추정 보간하고 63칸을 제거했습니다. 큰 틈은 보존했습니다."
+  },
+  "official-room-wall-completion": {
+    "series": "실내", "revision": 12, "displayName": "벽 단차 완화와 공백 추정",
+    "date": "2026-12-04",
+    "baseline": "official-room-voxels-small-repairs",
+    "sameView": true,
+    "changes": "관측된 벽의 겹친 층을 정리하고, 같은 벽으로 둘러싸인 공백 407칸을 추정 보간했습니다.",
+    "result": "확인한 벽 네 구간 모두 깊이 편차가 줄었습니다. 한 구간은 보이는 면 일부가 줄어 비교가 필요합니다."
+  },
+  "official-room-structural-shell": {
+    "series": "실내", "revision": 13, "displayName": "바닥·천장·벽 연속 복원",
+    "date": "2026-12-04",
+    "baseline": "official-room-wall-completion",
+    "sameView": true,
+    "changes": "관측된 바닥과 천장, 벽 안쪽을 연속 평면으로 재구성하고 주변 관측으로 이어지는 공백을 추정했습니다.",
+    "result": "3,782칸을 추정했으나 합성 검사에서 열린 문 모서리를 일부 막아 미채택했습니다."
+  },
+  "official-room-structural-openings": {
+    "series": "실내", "revision": 14, "displayName": "구조면 연속 복원 · 열린 경계 보호",
+    "date": "2026-12-04",
+    "baseline": "official-room-wall-completion",
+    "sameView": true,
+    "changes": "바닥과 천장, 벽을 연속 평면으로 만들고 원래 관측에서 바깥과 이어졌던 벽 공백은 보간에서 제외했습니다.",
+    "result": "바닥 700칸, 천장 916칸, 벽 1,226칸을 추정했습니다. 책장 선반과 뒷판의 형태 복원은 남아 있습니다."
+  },
+  "official-room-envelope": {
+    "series": "실내", "revision": 15, "displayName": "방 외곽 연결 실험",
+    "date": "2026-12-04",
+    "baseline": "official-room-structural-openings",
+    "sameView": true,
+    "changes": "바닥·천장 관측과 네 방향 벽이 방 범위를 뒷받침할 때 구조면을 연결했습니다. 문·창 후보는 비워 뒀습니다.",
+    "result": "독립된 평면을 붙이는 방식이라 천장과 벽, 벽 모서리가 벌어져 미채택했습니다."
+  },
+  "official-room-voxel-envelope": {
+    "series": "실내", "revision": 16, "displayName": "공유 복셀 격자로 방 연결",
+    "date": "2026-12-04",
+    "baseline": "official-room-envelope",
+    "sameView": true,
+    "changes": "같은 바닥 윤곽에서 벽과 천장 셀을 만들고, 기존 물체와 같은 격자로 합쳤습니다.",
+    "result": "전체 메시가 공유 복셀 격자 위에 있습니다. 천장과 벽의 접합 467곳이 모두 연결됐고, 개구부 후보 1,775칸은 비워 두었습니다."
+  },
+  "official-room-detail-repairs": {
+    "series": "실내", "revision": 17, "displayName": "책장·책상과 벽의 작은 틈 보정",
+    "date": "2026-12-04",
+    "baseline": "official-room-voxel-envelope",
+    "sameView": true,
+    "changes": "관측된 양 끝과 옆줄이 이어지는 판의 짧은 틈, 같은 벽에 둘러싸인 작은 구멍을 복셀로 채웠습니다.",
+    "result": "판 형태의 국소 틈에 2,044칸, 벽에 17칸을 추가했습니다. 관측이 적은 넓은 면은 추가 검증이 필요합니다."
+  },
+  "official-room-rgbd-repair-control": {
+    "series": "실내", "revision": 18, "displayName": "24시점 부분 복원 · 실험 대조",
+    "date": "2026-12-05",
+    "reviewFallback": "official-room-detail-repairs",
+    "changes": "공식 실내 24개 시점에서 보인 표면으로 복셀을 만들고 작은 틈을 채웠습니다.",
+    "result": "부분 입력 실험의 비교용입니다. v17의 바닥·벽·천장 보정이 적용되지 않아 큰 빈 공간이 남습니다."
+  },
+  "official-room-rgbd-furniture-repair": {
+    "series": "실내", "revision": 19, "displayName": "미채택 · 가구 ID 틈 보정",
+    "date": "2026-12-05",
+    "baseline": "official-room-rgbd-repair-control",
+    "sameView": true,
+    "reviewFallback": "official-room-detail-repairs",
+    "changes": "24개 시점의 부분 복원에 가구 ID를 사용해 국소 틈을 채웠습니다.",
+    "result": "책장 옆판과 책상 다리의 큰 끊김이 남았고 바닥과 주변의 빈 공간이 v17보다 커져 미채택했습니다."
+  },
+  "official-room-rgbd-furniture-labels": {
+    "series": "실내", "revision": 20, "displayName": "미채택 · 가구 ID 태그 표시",
+    "date": "2026-12-05",
+    "baseline": "official-room-rgbd-furniture-repair",
+    "sameView": true,
+    "reviewFallback": "official-room-detail-repairs",
+    "changes": "v19와 같은 형상에 가구 ID 색상만 입혔습니다.",
+    "result": "v19의 빈 공간과 가구 끊김이 그대로 나타납니다. 컴퓨터 본체와 창가 등의 오인식도 포함됩니다."
+  },
+  "official-room-registered-furniture-repair": {
+    "series": "실내", "revision": 21, "displayName": "v17 기반 · 관측된 가구 틈 보정",
+    "date": "2026-12-05",
+    "baseline": "official-room-detail-repairs",
+    "sameView": true,
+    "changes": "사진과 깊이를 v17 좌표에 맞춰 장면을 유지하고, 원본 관측으로 뒷받침된 가구 조각에 28칸을 추가했습니다.",
+    "result": "책상 상판 아래쪽과 책장 안쪽에 작은 변화가 있습니다. 기존 117,738칸을 보존했고 큰 옆판·다리 누락은 남았습니다."
+  },
+  "official-room-furniture-supports": {
+    "series": "실내", "revision": 22, "displayName": "의자 중심봉과 책상 기둥 연결",
+    "date": "2026-12-05",
+    "baseline": "official-room-registered-furniture-repair",
+    "sameView": true,
+    "changes": "여러 사진의 깊이에서 확인한 지지 부품과 가려진 짧은 접합부를 이어 15칸을 추가했습니다. 추정한 칸은 6개입니다.",
+    "result": "자주색 의자 중심봉과 오른쪽 책상 기둥이 연결됩니다. 검은 의자 좌판과 바퀴의 바닥 접점 복원은 남았습니다."
+  },
+  "official-room-chair-seat-review": {
+    "series": "실내", "revision": 23, "displayName": "검은 의자 좌판 부분 복구 후보",
+    "date": "2026-12-05",
+    "baseline": "official-room-furniture-supports",
+    "sameView": true,
+    "changes": "여러 사진의 깊이가 지지하는 검은 의자 좌판의 일부를 자동으로 복구했습니다. 같은 시점에서 v22와 바꿔 보거나 추가 칸을 표시할 수 있습니다.",
+    "result": "좌판 면이 더 잘 드러납니다. 외곽과 하부 연결부는 미완이며, 보정에 쓰지 않은 새 3시점에서 깊이보다 앞선 표본 7개가 남아 있는 비교 후보입니다."
+  },
+  "official-room-chair-object-surface": {
+    "series": "실내", "revision": 24, "displayName": "검은 의자 단독 표면 복구",
+    "date": "2026-12-05",
+    "baseline": "official-room-chair-seat-review",
+    "sameView": true,
+    "changes": "9개 시점의 깊이와 물체 영역을 맞춰 좌판, 등받이, 팔걸이와 중심봉·받침대를 하나의 3D 모델로 내보냈습니다.",
+    "result": "의자만 돌려볼 수 있는 비교용 메시입니다. 바퀴 일부와 접합면이 누락되어 있고 기존 방에 그대로 겹치면 일부 영역이 침범되어 방 교체는 보류했습니다."
+  },
+  "official-room-object-edges": {
+    "series": "실내", "revision": 25, "displayName": "뜬 복셀과 가구 테두리 정리",
+    "date": "2026-12-05",
+    "baseline": "official-room-chair-seat-review",
+    "sameView": true,
+    "changes": "v23 방 격자에서 근거가 약한 분리 조각과 돌출을 정리하고, 깊이가 확인된 가구 윤곽과 책상 지지부를 보강했습니다.",
+    "result": "색상 표시에서 물체별 색상을 선택하면 자동으로 같은 태그가 붙은 부분을 함께 볼 수 있습니다. 가려진 다리와 발 일부는 아직 끊겨 있습니다."
+  },
+  "official-room-rebuilt-instances": {
+    "series": "실내", "revision": 26, "displayName": "방 전체 깊이 통합 · 자동 물체 분리",
+    "date": "2026-12-05",
+    "baseline": "official-room-object-edges",
+    "sameView": true,
+    "changes": "57개 RGB-D 시점으로 전체 방 표면을 다시 만들고 같은 격자로 복셀화했습니다. 물체 이름을 입력하지 않고 사진 영역을 3D에서 연결합니다.",
+    "result": "책상 다리·발의 누락 일부가 복구됐고 모니터와 본체도 분리됩니다. 상판과 다리에 서로 다른 태그가 붙거나 미관측 표면이 빈 곳이 남아 있습니다."
+  },
+  "official-room-geometry-stability": {
+    "series": "실내", "revision": 27, "displayName": "방 전체 연결성 · 비교 후보",
+    "date": "2026-12-05",
+    "baseline": "official-room-rebuilt-instances",
+    "sameView": true,
+    "changes": "여러 시점에서 일치하는 깊이와 카메라의 가시성을 이용해 방 전체 표면을 다시 구성하고 같은 격자로 복셀화했습니다.",
+    "result": "창과 가구 주변의 빈 공간이 과하게 메워졌고 의자 중심봉과 책상 다리가 끊겼습니다. v28에서 이 회귀를 비교할 수 있습니다."
+  },
+  "official-room-depth-supports": {
+    "series": "실내", "revision": 28, "displayName": "깊이로 확인한 면과 가구 지지부",
+    "date": "2026-12-05",
+    "baseline": "official-room-geometry-stability",
+    "sameView": true,
+    "changes": "여러 시점의 깊이가 확인한 표면을 복구하고, 의자 중심봉과 책상의 양쪽 다리를 상단과 연결했습니다.",
+    "result": "v27에서 막혔던 블라인드 틈과 책상 아래 공백이 다시 보입니다. 체크박스로 짧게 연결한 추정 구간을 표시할 수 있습니다."
+  },
+  "official-room-fine-structure": {
+    "series": "실내", "revision": 29, "displayName": "가는 형상 보존 · 비교 후보",
+    "date": "2026-12-05",
+    "baseline": "official-room-depth-supports",
+    "sameView": true,
+    "changes": "가구 표면은 1.4cm 복셀로 만들고 주요 벽·천장·바닥의 기존 점유를 보존했습니다. 여러 사진으로 확인되는 짧은 지지부 틈을 연결하고 물체별 색상 표시를 다시 연결했습니다.",
+    "result": "검은 의자와 책상 다리 윤곽이 개선됐습니다. 자주색 의자의 바퀴 가지와 창 모서리 일부는 여전히 끊겨 있습니다."
+  },
+  "official-room-rgb-branches": {
+    "series": "실내", "revision": 30, "displayName": "여러 사진으로 확인한 의자 받침대",
+    "date": "2026-12-05",
+    "baseline": "official-room-fine-structure",
+    "sameView": true,
+    "changes": "가구 아래에서 이미 관측된 양끝을 여러 사진의 받침대 윤곽과 대조했습니다. 자주색 의자의 끊긴 두 갈래를 v29 복셀 위에 연결했습니다.",
+    "result": "추정 위치 표시로 새 연결을 확인할 수 있습니다. 방 구조와 기존 복셀을 보존했고, 검은 의자에는 새 연결을 적용하지 않았습니다."
+  },
+  "official-room-ceiling-coverage": {
+    "series": "실내", "revision": 31, "displayName": "새 촬영 시점으로 천장 보강",
+    "date": "2026-12-05",
+    "baseline": "official-room-rgb-branches",
+    "sameView": true,
+    "changes": "공식 장면의 새 사진과 깊이로 확인된 천장 면을 복구했습니다. 기존 가구와 방 표면을 그대로 보존했습니다.",
+    "result": "천장의 큰 공백이 줄었고 검사한 문·창의 열린 부분이 유지됐습니다. 일부 천장 구멍과 벽 누락은 남아 있습니다."
+  },
+  "scannetpp-aligned-reference": {
+    "series": "공식 기준", "displayName": "ScanNet++ 원본 메시 · v31 시점 비교",
+    "date": "2026-12-06",
+    "baseline": "official-room-ceiling-coverage",
+    "sameView": true,
+    "referenceComparison": true,
+    "changes": "ScanNet++에서 제공한 기준 메시를 v31 좌표에 맞췄습니다.",
+    "result": "같은 시점에서 문과 블라인드 틈, 복셀에서 끊긴 가는 표면을 비교할 수 있습니다."
+  },
+  "official-room-observed-ceiling": {
+    "series": "실내", "revision": 32, "displayName": "관측된 천장 구멍 보강 · 비교 후보",
+    "date": "2026-12-06",
+    "baseline": "official-room-ceiling-coverage",
+    "sameView": true,
+    "changes": "여러 공식 깊이 영상에서 반복 측정된 천장 복셀 1,115개를 추가했습니다.",
+    "result": "같은 각도에서 검수한 천장 구역의 누락이 약 63% 줄었습니다. 천장 일부와 블라인드 살의 끊김은 남아 있습니다."
+  },
+  "official-room-instance-recovery": {
+    "series": "실내", "revision": 33, "displayName": "물체 표면 복구와 돌출 검사 · 비교 후보",
+    "date": "2026-12-06",
+    "baseline": "official-room-observed-ceiling",
+    "sameView": true,
+    "changes": "여러 시점에서 확인한 물체 표면을 복구하고, 반복해서 빈 공간으로 보인 복셀을 줄였습니다.",
+    "result": "검은 의자의 깊이 일치가 개선됐습니다. 중심봉과 받침대의 단절은 남아 있습니다."
+  },
+  "chair-sampling-14mm": {
+    "series": "의자 복셀 비교", "revision": 1, "displayName": "같은 의자 관측 표면 · 1.4cm",
+    "date": "2026-12-06",
+    "changes": "공식 RGB-D의 같은 의자 표면을 방에서 사용하던 격자에 옮겼습니다."
+  },
+  "chair-sampling-7mm": {
+    "series": "의자 복셀 비교", "revision": 2, "displayName": "같은 의자 관측 표면 · 0.7cm",
+    "date": "2026-12-06",
+    "baseline": "chair-sampling-14mm",
+    "sameView": true,
+    "changes": "같은 관측 표면을 더 촘촘한 복셀로 표시했습니다.",
+    "result": "검은 의자 하부의 잘못 돌출된 표본은 2,615개에서 1,382개로 줄었습니다. 의자만 비교하는 진단 결과입니다."
+  },
+  "completion-black-cut": {
+    "series": "물체 마감 검증", "revision": 1, "displayName": "검은 의자 · 가린 구멍",
+    "date": "2026-12-06",
+    "changes": "검증을 위해 원래 스캔에서 작은 면을 가리고 약 0.7cm 복셀로 표시했습니다."
+  },
+  "completion-black-surface": {
+    "series": "물체 마감 검증", "revision": 2, "displayName": "검은 의자 · 표면 마감",
+    "date": "2026-12-06", "baseline": "completion-black-cut", "sameView": true,
+    "changes": "남은 표면 경계와 곡률로 작은 구멍을 채운 뒤 같은 0.7cm 복셀로 옮겼습니다.",
+    "result": "실험용으로 가린 면의 복구 결과입니다. 실제 받침대 단절은 별도입니다."
+  },
+  "completion-purple-cut": {
+    "series": "물체 마감 검증", "revision": 3, "displayName": "자주색 의자 · 가린 구멍",
+    "date": "2026-12-06",
+    "changes": "검증을 위해 원래 스캔에서 작은 면을 가리고 약 0.7cm 복셀로 표시했습니다."
+  },
+  "completion-purple-surface": {
+    "series": "물체 마감 검증", "revision": 4, "displayName": "자주색 의자 · 좌판 시험 구멍",
+    "date": "2026-12-06", "baseline": "completion-purple-cut", "sameView": true,
+    "changes": "좌판에 인위적으로 가린 작은 구멍을 메웠습니다. 같은 시점에서 보정 전과 비교할 수 있습니다.",
+    "result": "좌판에 복셀 21개가 추가됐습니다. 실제 기둥과 받침대의 단절, 주변에 떨어진 조각은 복구되지 않았습니다."
+  },
+  "purple-chair-original-observation": {
+    "series": "실제 의자 복원", "revision": 1, "displayName": "자주색 의자 · 실제 관측 복셀",
+    "date": "2026-12-06",
+    "changes": "인위적인 가림 없이 실제 자주색 의자 스캔을 같은 격자로 비교합니다."
+  },
+  "purple-chair-verified-links": {
+    "series": "실제 의자 복원", "revision": 2, "displayName": "자주색 의자 · 기둥과 바퀴 한 곳 연결",
+    "date": "2026-12-06", "baseline": "purple-chair-original-observation", "sameView": true,
+    "changes": "중심 기둥을 좌판 밑에 추정 연결하고, 사진에서 확인한 바퀴 한 곳을 받침대에 연결했습니다. 여러 사진에서 의자 밖으로 확인한 조각을 제거했습니다.",
+    "result": "나머지 바퀴와 작은 조각은 일부 남아 있습니다. 추정 위치 표시에서 새 연결을 볼 수 있습니다."
+  },
+  "room-phone-observation": {
+    "series": "우리 방 실측", "revision": 1, "displayName": "휴대폰 스캔 · 보정 전",
+    "date": "2026-12-06",
+    "changes": "무선으로 저장한 사진과 깊이, 카메라 자세로 만든 관측 복셀입니다. 벽 방향을 확정할 근거가 부족해 촬영 좌표로 표시합니다."
+  },
+  "room-phone-current-correction": {
+    "series": "우리 방 실측", "revision": 2, "displayName": "기존 자동 보정 · 품질 미통과",
+    "date": "2026-12-06", "baseline": "room-phone-observation", "sameView": true,
+    "changes": "공식 장면에서 사용한 v33의 방 단위 개체 표면 보정을 이 스캔에 적용했습니다.",
+    "result": "책장 칸과 책상 아래의 얇은 구조에 뭉개짐과 단절이 남았습니다. 물체별 색상은 자동으로 묶인 영역을 보여줍니다."
+  },
+  "room-phone-floor-stability": {
+    "series": "우리 방 실측", "revision": 3, "displayName": "관측된 바닥의 단차 보정",
+    "date": "2026-12-06", "baseline": "room-phone-current-correction", "sameView": true,
+    "changes": "여러 위치에서 같은 높이로 관측한 바닥 구역을 한 높이로 맞추고 가구 주변과 만나는 경계를 연결했습니다.",
+    "result": "낮은 시점에서 바닥 단차가 줄었습니다. 천장 돌출과 공중 조각은 남아 있습니다."
+  },
+  "room-phone-direct-occupancy": {
+    "series": "우리 방 실측", "revision": 4, "displayName": "깊이에서 직접 복셀화 · 비교 실험",
+    "date": "2026-12-06", "baseline": "room-phone-observation", "sameView": true,
+    "changes": "같은 휴대폰 깊이와 카메라 자세를 같은 크기의 격자에 직접 누적했습니다.",
+    "result": "어긋난 천장 판이 줄었지만 벽·선반·의자 표면 손실이 늘어 전체 복원으로는 미통과입니다."
+  },
+  "room-phone-verified-upward-depth": {
+    "series": "우리 방 실측", "revision": 5, "displayName": "천장 깊이 검증 · 비교 후보",
+    "date": "2026-12-06", "baseline": "room-phone-observation", "sameView": true,
+    "changes": "카메라 각도를 따라 기울고 여러 시점에서 서로 어긋난 상향 깊이만 표면을 만들기 전에 제외했습니다.",
+    "result": "방 중앙 위로 겹치던 큰 판이 사라지고 책장과 책상 주변은 기존과 비슷하게 유지됐습니다. 확인되지 않은 천장은 열린 상태입니다."
+  },
+  "room-phone-arcore-matched-frames": {
+    "series": "우리 방 실측", "revision": 6, "displayName": "같은 사진 16장 · ARCore 깊이",
+    "date": "2026-12-06",
+    "changes": "DA3에 넣은 사진 16장의 원래 ARCore 깊이로 비교용 복셀을 만들었습니다."
+  },
+  "room-phone-da3-matched-frames": {
+    "series": "우리 방 실측", "revision": 7, "displayName": "같은 사진 16장 · DA3 깊이",
+    "date": "2026-12-06", "baseline": "room-phone-arcore-matched-frames", "sameView": true,
+    "changes": "저장된 99장 중 비교용 16장에서 DA3 Large 1.1 깊이만 바꿨습니다. 방 전체 결과는 우리 방 실측 v8에서 확인할 수 있습니다.",
+    "result": "천장 겹판은 줄었고 가구와 벽의 단절 및 깊이 차이는 남았습니다. 방 전체 복원으로는 채택하지 않았습니다."
+  },
+  "room-phone-da3-all-frames": {
+    "series": "우리 방 실측", "revision": 8, "displayName": "DA3 Large 1.1 · 저장된 99장 전체",
+    "date": "2026-12-06", "baseline": "room-phone-da3-matched-frames", "sameView": true,
+    "changes": "빠진 사진 없이 99장을 DA3로 처리하고, 촬영 당시 카메라 자세와 두 묶음에 공통으로 들어간 사진으로 같은 좌표계에 연결했습니다.",
+    "result": "책장과 책상 주변, 출입문 앞의 큰 공백은 줄었습니다. 표면의 위치 차이와 천장·가구 가장자리 왜곡은 남았습니다."
+  },
+  "room-phone-da3-metric": {
+    "series": "우리 방 실측", "revision": 9, "displayName": "DA3 99장 · 거리 보정",
+    "date": "2026-12-06", "baseline": "room-phone-da3-all-frames", "sameView": true,
+    "changes": "99장 각각의 DA3 깊이를 신뢰도 높은 거리 관측에 맞추고 겹치는 시점에서 표면을 확인했습니다.",
+    "result": "별도로 남겨 둔 거리 표본에서 오차 중앙값이 34.2cm에서 2.0cm로 줄었습니다. 책장·서랍 윤곽이 개선됐고 천장 굴곡과 가려진 부분은 남습니다."
+  },
+  "official-room-voxels-planar": {
+    "series": "실내", "revision": 5, "displayName": "고립 돌출 제거",
+    "date": "2026-12-04",
+    "baseline": "official-room-voxels",
+    "sameView": true,
+    "changes": "같은 격자를 사용해 넓은 평면 안쪽의 약하고 고립된 돌출 칸을 제거했습니다.",
+    "result": "측정한 세 시점에서 화면 차이는 0.21% 미만이었습니다. 넓게 이어진 요철은 남았습니다."
+  }
+}

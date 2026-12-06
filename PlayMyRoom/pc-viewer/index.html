@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>한 장면 점군 · Room Capture</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body>
+  <header><div class="brand-mark" aria-hidden="true">R</div><div><p class="eyebrow">ROOM CAPTURE / STAGE 04</p><h1>한 장면 점군</h1></div><a class="local-badge" href="live.html">무선 연속 스캔 열기</a></header>
+  <main>
+    <aside>
+      <section><p class="step">01 / 가져오기</p><h2>깊이를 모양으로</h2><p class="muted">휴대폰에서 저장한 점군을 열고, 책상과 물체가 입체적으로 구분되는지 확인하세요.</p>
+        <label class="primary file-button" for="file">PLY 파일 열기 <span aria-hidden="true">↗</span></label><input type="file" id="file" accept=".ply" class="file-input">
+        <label for="captures">촬영·깊이 비교 결과</label><div class="select-row"><select id="captures"><option value="">캡처를 확인하는 중…</option></select><button id="refresh" aria-label="캡처 목록 새로고침" title="목록 새로고침">↻</button></div>
+        <button id="demo" class="secondary">합성 예제로 뷰어 확인</button>
+      </section>
+      <section><p class="step">02 / 확인하기</p><div class="section-title"><h2>원본 점군 정보</h2><span id="source" class="source-badge">대기</span></div><p id="filename" class="filename">아직 파일을 열지 않았어요</p><dl><div><dt>점 개수</dt><dd id="count">—</dd></div><div><dt>X 범위</dt><dd id="width">—</dd></div><div><dt>Y 범위</dt><dd id="height">—</dd></div><div><dt>Z 범위</dt><dd id="depth">—</dd></div></dl><p class="small muted">길이 단위 m · Y축은 위쪽<br>범위는 점군 전체의 축별 크기이며 물체의 실측 치수가 아닙니다.</p></section>
+      <section class="notes"><h2>사진과 위치를 맞춰 보세요</h2><p>사진에서 상자나 책상을 누르면 대응하는 3D 위치를 분홍색으로 표시합니다.</p><p class="muted small">한 시점에서 보인 표면만 포함합니다. 구멍·가림·흐린 경계는 남을 수 있어요.</p><p id="color-note" class="legend">색상은 깊이 구분용입니다. 실제 물체 색이 아닙니다.</p></section>
+    </aside>
+    <section class="workspace" aria-label="점군 3D 보기">
+      <div class="toolbar"><div><span class="dot" aria-hidden="true"></span><span id="view-title">3D 미리보기</span></div><div class="view-buttons"><button id="capture-view" disabled>촬영 시점</button><button id="fit">전체 보기</button><button id="top">위에서</button><button id="focus-selected" disabled>선택점 확대</button><label for="point-size">점 크기</label><input id="point-size" type="range" min="1" max="8" value="3" aria-label="점 크기"></div></div>
+      <div class="scene-layout">
+        <section class="reference-panel" aria-label="촬영 사진과 점 위치">
+          <h2>촬영 사진</h2><p class="muted small">깊이 영역에 맞춰 자른 사진입니다.</p>
+          <canvas id="reference" width="640" height="360" hidden tabindex="0" role="img" aria-label="촬영 사진. 클릭하거나 방향키로 위치를 선택하세요."></canvas>
+          <label class="inline-label shape-overlay-label"><input id="shape-overlay" type="checkbox" disabled>분할·추정 모서리 겹치기</label>
+          <p id="shape-legend" class="small muted" hidden>초록: SAM 분할 영역 · 파랑: 추정 모서리</p>
+          <p id="reference-empty" class="muted">이 캡처에는 사진이 없어요. 업데이트한 앱으로 새로 촬영하면 함께 표시됩니다.</p>
+          <p id="selection" role="status" class="small">사진을 누르면 대응하는 점의 깊이를 확인할 수 있어요.</p>
+          <a id="original-photo" target="_blank" rel="noopener" hidden>전체 원본 사진 열기</a>
+        </section>
+        <div id="viewport"><div id="empty"><span class="empty-symbol" aria-hidden="true">· · ·<br>· · ·<br>· · ·</span><h2>한 장면부터 시작해요</h2><p>PLY 파일을 열면 이곳에서 회전하고 확대할 수 있어요.</p><p class="small">휴대폰 캡처 → PC로 가져오기 → 3D 확인</p></div></div>
+      </div>
+      <div class="model-controls"><label for="model-mode">표현</label><select id="model-mode" disabled><option value="points">원본 점군</option><option value="original">원본 표면</option><option value="smoothed">요철 완화 표면</option><option value="inferred" disabled>상자 형상 추정</option></select><label class="inline-label"><input id="wireframe" type="checkbox" disabled>삼각형 선</label><a id="surface-download" hidden download>표면 OBJ 저장</a></div>
+      <p id="surface-info" class="small muted" role="status">표면 파일이 있으면 원본과 보정 결과를 비교할 수 있어요.</p>
+      <div class="colour-control"><label for="colour-mode">표면·점 색상</label><select id="colour-mode" disabled><option value="depth">깊이 구분 색</option><option value="rgb">촬영 사진 색</option><option value="shape">형태 확인용 단색</option><option value="proxy" disabled>추정 형상 구분 색</option></select></div>
+      <footer><p id="status" role="status">파일을 선택하거나 합성 예제로 동작을 확인하세요.</p><p class="gesture-hint">왼쪽 드래그 회전 · 휠 확대 · 오른쪽 드래그 이동</p></footer>
+    </section>
+  </main>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
