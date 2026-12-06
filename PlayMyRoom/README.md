@@ -18,7 +18,9 @@
 
 휴대폰 없이 예제를 보려면 소스 폴더에서 `python pc-viewer/serve.py`를 실행하고 [3D 데모](http://127.0.0.1:8765/?demo=1)를 엽니다. 아래 화면은 뷰어 조작을 보여 주는 합성 예제입니다.
 
+![3D 뷰어 실제 예시]("docs\images\roomImage.png")
 ![합성 책상과 상자를 표시한 3D 뷰어](docs/images/stage-4-viewer-demo.png)
+
 
 실제 방 한 곳의 사진 99장을 모두 사용한 비교에서, 복원에 쓰지 않은 센서 깊이와의 중앙 오차가 34.2cm에서 2.0cm로 줄었습니다. 일부 천장과 가려진 가구의 형태에는 여전히 빈틈이나 왜곡이 남습니다. [개발 기록](docs/history/progress.md)
 
