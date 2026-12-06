@@ -18,7 +18,7 @@
 
 휴대폰 없이 예제를 보려면 소스 폴더에서 `python pc-viewer/serve.py`를 실행하고 [3D 데모](http://127.0.0.1:8765/?demo=1)를 엽니다. 아래 화면은 뷰어 조작을 보여 주는 합성 예제입니다.
 
-![3D 뷰어 실제 예시]("docs/images/roomImage.png")
+![3D 뷰어 실제 예시](docs/images/roomImage.png)
 ![합성 책상과 상자를 표시한 3D 뷰어](docs/images/stage-4-viewer-demo.png)
 
 
