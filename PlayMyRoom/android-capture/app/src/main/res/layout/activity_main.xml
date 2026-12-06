@@ -1,0 +1,116 @@
+<!--
+   Copyright 2016 Google LLC
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.google.ar.core.examples.java.helloar.HelloArActivity">
+
+  <android.opengl.GLSurfaceView
+      android:id="@+id/surfaceview"
+      android:layout_width="fill_parent"
+      android:layout_height="fill_parent"
+      android:layout_gravity="top"/>
+
+  <ScrollView
+      android:layout_width="match_parent"
+      android:layout_height="260dp"
+      android:layout_alignParentTop="true"
+      android:layout_marginTop="48dp"
+      android:layout_marginStart="12dp"
+      android:layout_marginEnd="72dp"
+      android:fillViewport="false">
+  <TextView
+      android:id="@+id/capture_diagnostics"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_alignParentTop="true"
+      android:background="#E6121820"
+      android:padding="12dp"
+      android:textColor="#FFFFFF"
+      android:textSize="14sp"
+      android:fontFamily="monospace"
+      android:accessibilityLiveRegion="none"
+      android:text="@string/capture_diagnostics_starting"/>
+  </ScrollView>
+
+  <LinearLayout
+      android:id="@+id/capture_controls"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_alignParentBottom="true"
+      android:layout_marginStart="16dp"
+      android:layout_marginEnd="16dp"
+      android:layout_marginBottom="32dp"
+      android:orientation="vertical"
+      android:background="#F0121820"
+      android:padding="12dp">
+    <TextView
+        android:id="@+id/live_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="PC와 같은 Wi-Fi에서 무선 스캔을 시작할 수 있어요"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+      <Button android:id="@+id/live_toggle"
+          android:layout_width="0dp" android:layout_weight="1"
+          android:layout_height="wrap_content" android:minHeight="48dp"
+          android:text="무선 스캔 시작"/>
+      <Button android:id="@+id/live_settings"
+          android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:layout_marginStart="8dp" android:minHeight="48dp" android:text="PC 연결"/>
+    </LinearLayout>
+    <TextView
+        android:id="@+id/tracking_guidance"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:textColor="#B8D8EB"
+        android:textSize="14sp"
+        android:accessibilityLiveRegion="polite"/>
+    <TextView
+        android:id="@+id/capture_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/capture_snapshot_hint"
+        android:textSize="14sp"
+        android:textColor="#FFFFFF"
+        android:accessibilityLiveRegion="polite"/>
+    <Button
+        android:id="@+id/capture_snapshot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/capture_snapshot_button"/>
+  </LinearLayout>
+
+  <ImageButton
+      android:id="@+id/settings_button"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_alignParentEnd="true"
+      android:layout_alignParentTop="true"
+      android:layout_margin="25dp"
+      android:src="@drawable/ic_settings"
+      android:contentDescription="@string/capture_settings_description"
+      android:background="@android:color/transparent"/>
+
+</RelativeLayout>

@@ -1,0 +1,19 @@
+# Local upstream checkout used as reference; provenance is recorded with the copied sample.
+/reference/
+
+# Local Android tooling and generated output.
+/android-capture/.gradle/
+/android-capture/.idea/
+/android-capture/local.properties
+/android-capture/build/
+/android-capture/app/build/
+*.iml
+
+# Local agent notes, personal room captures and generated output.
+/AGENT/
+/captures/
+/.local-output/
+/과거작품들/
+/*.log
+.venv/
+__pycache__/
