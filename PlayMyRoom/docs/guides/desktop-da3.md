@@ -12,8 +12,6 @@ py -3.12 -m venv .local-output/mesh-reference-env
 .local-output/mesh-reference-env/Scripts/python -m pip install -r tools/requirements/requirements-mesh-reference.txt
 ```
 
-스캔 종료 후 session.json이 들어 있는 폴더를 저장소 downloads 안의 RoomScan.exe에 끌어다 놓으세요. PC가 사진 전체로 깊이를 계산하고 휴대폰 깊이에 맞춘 뒤 3D 뷰어를 엽니다. 결과는 스캔 폴더 안 da3-result에 저장됩니다. 실행 파일을 다른 위치에 두었다면 다음처럼 경로를 지정합니다.
+RoomScan.exe를 열고 **DA3 모델 폴더**에서 위 설치를 마친 PlayMyRoom 소스 폴더를 선택합니다. 휴대폰에서 촬영을 종료한 뒤 PC에서 **3D 생성**을 누릅니다. 예전에 저장한 스캔이나 3D 복원을 다시 열 때는 **스캔·결과 열기**를 사용합니다.
 
-```powershell
-.\downloads\RoomScan.exe --project . "C:\스캔폴더\세션ID"
-```
+복원이 끝나면 같은 창에 **DA3 복셀 보기**가 열립니다. 결과와 실행 기록은 해당 스캔 폴더의 `da3-result`와 `da3-run.log`에 저장됩니다.
