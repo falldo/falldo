@@ -12,6 +12,9 @@
 #object-legend li{display:flex;align-items:center;gap:8px;min-height:22px}
 #object-legend span{display:inline-block;width:12px;height:12px;border:1px solid #587178;border-radius:3px}
 @media(min-width:761px){main{grid-template-columns:1fr 290px}}
+body.embedded > header { display: none; }
+body.embedded main { height: 100dvh; min-height: 0; }
+body.embedded #viewport { min-height: 0; }
 </style></head><body>
 <header><div><p class="muted">ROOM CAPTURE / DA3-SMALL</p><h1>저장된 공간 스캔</h1></div><p>책상 · 책장 · 바닥 · 벽 주변<br><span class="muted">54초 촬영 · 저장 59장 중 대표 16장</span></p></header>
 <main><section id="viewport" aria-label="DA3 색상 점군 3D 보기"><p id="status" role="status">공식 점군을 불러오는 중…</p></section>

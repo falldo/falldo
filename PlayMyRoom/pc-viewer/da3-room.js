@@ -359,6 +359,8 @@ $('color-mode').addEventListener('change',event=>{
   updateColors();
 });
 async function start(){
+  const embedded=window.parent!==window;
+  document.body.classList.toggle('embedded',embedded);
   const response=await fetch('/data/viewer-config.json',{cache:'no-store'}).catch(()=>null);
   if(response?.ok){
     const config=await response.json();
@@ -382,7 +384,7 @@ async function start(){
       a.href='/data/held-view-comparison.jpg';a.textContent='우리 스캔의 원본 사진 비교';
       const links=document.createElement('p');
       const latest=document.createElement('a');
-      latest.href='/';latest.textContent='최신 결과 열기';
+      latest.href=embedded?'/da3-room.html':'/';latest.textContent='최신 결과 열기';
       links.append(latest,document.createTextNode(' · '),a);
       $('facts').after(links);
     }

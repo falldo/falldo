@@ -14,6 +14,8 @@ Android projection uses the camera/depth coordinate conventions described in [Go
 
 ## Wireless live scan (2026-11-24)
 
+The Windows application embeds the existing Three.js DA3 viewer using [pywebview](https://github.com/r0x0r/pywebview) (BSD-3-Clause), Python.NET (MIT), and the local Microsoft Edge WebView2 Runtime. Installed Python dependencies and bundled notices are recorded in `requirements-desktop.txt` and `RoomScan.spec`.
+
 `live.html`, `live.js`, `live.css` and `live_scan.py` are project extensions. Three.js supplies point/instanced-box rendering and orbit controls; NumPy supplies array operations (BSD-3-Clause), and Pillow supplies local image decoding/encoding (HPND). Versions are pinned in `requirements-live.txt`. SAM/Transformers/PyTorch model provenance is maintained in [MODEL_SOURCES.md](../docs/references/model-sources.md). The voxel update, session validation, packet protocol and observed/inferred distinction are project code. Full/Raw/RGB coordinate and timestamp behavior follows the [official ARCore Frame API](https://developers.google.com/ar/reference/java/com/google/ar/core/Frame). Full and current CPU-image timestamps are checked separately from the Frame clock; reprojected Raw is not counted as a new independent observation merely because a frame arrived.
 
 The object review page (`objects.html/js/css`) uses the same local Three.js files to compare project-generated multiview primitives against saved observations. Detector/model provenance is recorded in `docs/references/model-sources.md`; no room photos or model weights are bundled into the tracked viewer assets.

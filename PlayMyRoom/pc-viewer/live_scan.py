@@ -391,14 +391,14 @@ class IngestHandler(BaseHTTPRequestHandler):
             self.reply(400, dict(error=str(exc)[:180]))
 
 
-def start_ingest(address, port, token=None):
+def start_ingest(address, port, token=None, *, output=None):
     import ipaddress
     ip = ipaddress.ip_address(address)
     # Bind an explicitly chosen RFC1918 interface, never public/all interfaces.
     if not any(ip in ipaddress.ip_network(cidr) for cidr in ('10.0.0.0/8','172.16.0.0/12','192.168.0.0/16')):
         raise ValueError('--lan must be an RFC1918 IPv4 address on this PC')
     server = ThreadingHTTPServer((address, port), IngestHandler)
-    state = LiveState(address, server.server_port, token=token)
+    state = LiveState(address, server.server_port, token=token, output=output)
     server.daemon_threads = True; server.state = state
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server, state

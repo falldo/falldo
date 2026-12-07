@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PlayMyRoom</title>
+  <link rel="stylesheet" href="desktop.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body>
+  <main>
+    <div id="preview">
+      <p id="waiting">휴대폰 연결을 누른 뒤 휴대폰에서 무선 스캔을 시작하세요.</p>
+    </div>
+    <iframe id="viewer" title="DA3 3D 복셀 결과" hidden></iframe>
+  </main>
+  <script type="module" src="desktop.js"></script>
+</body>
+</html>
